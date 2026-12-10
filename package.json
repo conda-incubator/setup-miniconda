@@ -54,7 +54,7 @@
     "@typescript-eslint/parser": "^8.57.1",
     "@vercel/ncc": "^0.38.4",
     "@vitest/coverage-v8": "^5.0.1",
-    "eslint": "^8.57.1",
+    "eslint": "^10.16.0",
     "eslint-plugin-jsdoc": "^62.8.0",
     "husky": "^9.1.7",
     "prettier": "^3.8.1",
