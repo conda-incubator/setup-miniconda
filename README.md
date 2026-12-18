@@ -189,7 +189,8 @@ Miniconda installation.
 >   avoid "path too long"-style errors, especially on Windows.
 > - Self-hosted runners can emulate the "bundled" Miniconda approach by
 >   pre-installing a [constructor]-based installer and ensuring `$CONDA` is set
->   prior to starting `setup-miniconda`
+>   prior to starting `setup-miniconda` (on x64, Linux aarch64 and macOS arm64
+>   runners)
 
 ### Activate `base` environment
 

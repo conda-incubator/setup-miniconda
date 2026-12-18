@@ -40787,6 +40787,15 @@ var bundled_miniconda_awaiter = (undefined && undefined.__awaiter) || function (
 };
 
 /**
+ * Architectures a pre-installed `$CONDA` is used on.
+ *
+ * GitHub-hosted images bundle Miniconda for x64 only, but self-hosted runners
+ * can pre-install one for their own architecture. `aarch64` is what Linux ARM
+ * runners report (`arm64` is renamed in `input.ts`); `arm64` is macOS on Apple
+ * silicon.
+ */
+const BUNDLED_ARCHITECTURES = ["x64", "aarch64", "arm64"];
+/**
  * Provide a path to the pre-bundled (but probably old) Miniconda base installation
  *
  * ### Note
@@ -40799,7 +40808,7 @@ const bundledMinicondaUser = {
         return (inputs.minicondaVersion === "" &&
             inputs.miniforgeVariant === "" &&
             inputs.miniforgeVersion === "" &&
-            inputs.architecture === "x64" &&
+            BUNDLED_ARCHITECTURES.includes(inputs.architecture) &&
             inputs.installerUrl === "" &&
             MINICONDA_DIR_PATH.length > 0);
     }),

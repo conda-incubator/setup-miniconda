@@ -84,14 +84,35 @@ describe("bundledMinicondaUser", () => {
       expect(result).toBe(false);
     });
 
-    it("returns false when architecture is not x64", async () => {
-      mockMinicondaDirPath = "/opt/miniconda";
-      const { bundledMinicondaUser } =
-        await import("../../installer/bundled-miniconda");
-      const inputs = makeInputs({ architecture: "arm64" });
-      const result = await bundledMinicondaUser.provides(inputs, makeOptions());
-      expect(result).toBe(false);
-    });
+    it.each(["aarch64", "arm64"])(
+      "returns true on a self-hosted %s runner with CONDA set",
+      async (architecture) => {
+        mockMinicondaDirPath = "/opt/miniconda";
+        const { bundledMinicondaUser } =
+          await import("../../installer/bundled-miniconda");
+        const inputs = makeInputs({ architecture });
+        const result = await bundledMinicondaUser.provides(
+          inputs,
+          makeOptions(),
+        );
+        expect(result).toBe(true);
+      },
+    );
+
+    it.each(["x86", "ppc64le", "s390x"])(
+      "returns false when architecture is %s",
+      async (architecture) => {
+        mockMinicondaDirPath = "/opt/miniconda";
+        const { bundledMinicondaUser } =
+          await import("../../installer/bundled-miniconda");
+        const inputs = makeInputs({ architecture });
+        const result = await bundledMinicondaUser.provides(
+          inputs,
+          makeOptions(),
+        );
+        expect(result).toBe(false);
+      },
+    );
 
     it("returns false when installerUrl is set", async () => {
       mockMinicondaDirPath = "/opt/miniconda";
