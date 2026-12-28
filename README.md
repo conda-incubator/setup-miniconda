@@ -43,6 +43,48 @@ possibility of automatically activating the `test` environment on all shells.
 [miniforge-releases]: https://github.com/conda-forge/miniforge/releases
 [constructor]: https://github.com/conda/constructor
 
+## Compatibility
+
+| Action major | Declared GitHub Actions runtime |
+| ------------ | ------------------------------- |
+| `v4`         | Node.js 24                      |
+| `v3`         | Node.js 20                      |
+| `v2`         | Node.js 16                      |
+| `v1`         | Node.js 12                      |
+
+For `v4`, use a runner with Node.js 24 action support. Self-hosted runners need
+[Actions Runner v2.327.1 or later][node24-runner].
+
+The project exercises these GitHub-hosted labels in its tests and examples. The
+`-latest` labels can move to newer [runner images][hosted-runners].
+
+| Platform | Runner labels exercised             | Installer considerations                                                                                        |
+| -------- | ----------------------------------- | --------------------------------------------------------------------------------------------------------------- |
+| Linux    | `ubuntu-latest`, `ubuntu-24.04-arm` | Select a Linux installer matching x64 or ARM64. See [Linux ARM](#example-15-linux-arm).                         |
+| macOS    | `macos-latest`, `macos-15-intel`    | Select an Apple Silicon or Intel installer to match the runner. See [Apple Silicon](#example-13-apple-silicon). |
+| Windows  | `windows-latest`                    | The examples use an x64 runner. The `x86` override is Windows-only and requires a published installer.          |
+
+- **Miniconda and existing conda:** With no installer inputs, the action reuses
+  a bundled installation at `$CONDA` on x64 when available and otherwise
+  downloads the latest Miniconda for the runner. An explicit `miniconda-version`
+  must be 4.6.0 or newer because the action needs `conda init` and `condabin`.
+  `conda-version` changes the conda package in `base` after selecting an
+  installer. Its usable versions depend on the packages and features your
+  workflow needs.
+- **Miniforge and mamba:** `miniforge-version` selects a [Miniforge
+  release][miniforge-releases]. Check that the selected release provides an
+  installer for your OS and architecture. To use mamba, see the
+  [mamba example](#example-6-mamba) for using a bundled mamba or installing one
+  with `mamba-version`.
+- **Solvers:** `conda-solver` applies to the conda client. The selected solver
+  must be available in `base` when the action configures it. See the
+  [solver example](#example-12-configure-conda-solver) and
+  [changelog](./CHANGELOG.md) for version-specific defaults and requirements.
+
+[node24-runner]: https://github.com/actions/runner/releases/tag/v2.327.1
+[hosted-runners]:
+  https://docs.github.com/en/actions/reference/runners/github-hosted-runners#supported-runners-and-hardware-resources
+
 ## Example Overview
 
 > Each of the examples below is discussed in a dedicated section below.
@@ -914,6 +956,8 @@ jobs:
 
 ## IMPORTANT
 
+- For runner runtime errors, missing installers, or unavailable solvers, check
+  the [compatibility matrix](#compatibility).
 - Conda activation does not correctly work on `sh`. Please use `bash`.
 - Bash shells do not use `~/.profile` or `~/.bashrc` so these shells need to be
   explicitly declared as `shell: bash -el {0}` on steps that need to be properly
