@@ -29,4 +29,19 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
+      - name: Read zizmor version from pre-commit config
+        id: zizmor-version
+        run: |
+          ruby -ryaml <<'RUBY'
+          repos = YAML.safe_load(File.read(".pre-commit-config.yaml")).fetch("repos")
+          scanner = repos.find { |repo| repo.fetch("repo") == "https://github.com/zizmorcore/zizmor-pre-commit" }
+          revision = scanner&.dig("rev")
+          abort "Expected a zizmor release tag in .pre-commit-config.yaml" unless revision.is_a?(String) && revision.match?(/\Av[0-9]+\.[0-9]+\.[0-9]+\z/)
+
+          File.open(ENV.fetch("GITHUB_OUTPUT"), "a") do |output|
+            output.puts "version=#{revision.delete_prefix("v")}"
+          end
+          RUBY
       - uses: zizmorcore/zizmor-action@1b4550e929643b8b26a62303c6bd64814271a4f1 # v0.9.2
+        with:
+          version: ${{ steps.zizmor-version.outputs.version }}

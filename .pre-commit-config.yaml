@@ -1,0 +1,23 @@
+repos:
+  - repo: local
+    hooks:
+      - id: check
+        name: Check formatting and lint
+        entry: npm run check
+        language: system
+        pass_filenames: false
+      - id: build
+        name: Build action bundles
+        entry: npm run build
+        language: system
+        pass_filenames: false
+      - id: docs
+        name: Build API documentation
+        entry: npm run docs
+        language: system
+        pass_filenames: false
+  - repo: https://github.com/zizmorcore/zizmor-pre-commit
+    rev: v1.33.1
+    hooks:
+      - id: zizmor
+        args: [--no-progress, --offline, --min-severity=medium]
