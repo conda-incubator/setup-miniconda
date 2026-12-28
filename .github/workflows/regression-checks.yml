@@ -121,3 +121,29 @@ jobs:
       - run: |
           set -x
           python -c "import sys; assert f'{sys.version_info.major}.{sys.version_info.minor}' == '${{ matrix.python-version }}'"
+
+  post-cleanup:
+    if:
+      github.event_name != 'schedule' || github.repository ==
+      'conda-incubator/setup-miniconda'
+    name: Post cleanup (${{ matrix.os }}, run-post ${{ matrix.run-post }})
+    runs-on: ${{ matrix.os }}-latest
+    timeout-minutes: 10
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu, windows]
+        run-post: ["true", "false"]
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: ./.github/actions/check-post-cleanup
+        id: fixture
+        with:
+          expect-cleanup: ${{ matrix.run-post }}
+      - uses: ./
+        with:
+          activate-environment: ""
+          pkgs-dirs: ${{ steps.fixture.outputs.pkgs-dir }}
+          run-post: ${{ matrix.run-post }}
