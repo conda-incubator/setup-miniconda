@@ -10,6 +10,11 @@
   `conda-solver: libmamba` to keep the previous behavior. A `solver` value from
   an existing `.condarc` or `condarc-file` is left untouched.
 
+### Documentation
+
+- Added a [compatibility matrix](./README.md#compatibility) for action runtimes,
+  runner images, installers, and conda solvers.
+
 ## [v4.1.0] (2026-09-16)
 
 ### Features and Enhancements

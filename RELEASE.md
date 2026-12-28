@@ -10,6 +10,11 @@ npm-check-updates
 
 - Ensure the [CHANGELOG](./CHANGELOG.md) is up-to-date.
 
+- Review the [compatibility matrix](./README.md#compatibility) when changing
+  Node.js, `@actions/*` dependencies, runner images, or defaults for conda,
+  Miniconda, Miniforge, mamba, or solvers. Update the documented requirements
+  and test coverage before releasing.
+
 - If this release is a major version, update all the example YAML in the
   [README](./README.md), e.g. `4.0.0` would need `@v3` -> `@v4`.
 
