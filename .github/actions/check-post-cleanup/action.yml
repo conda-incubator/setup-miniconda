@@ -1,0 +1,14 @@
+name: Check package cleanup
+description:
+  Create a package cache fixture and check it after Setup Miniconda's post step
+inputs:
+  expect-cleanup:
+    description: Whether extracted packages should move out of the cache
+    required: true
+outputs:
+  pkgs-dir:
+    description: The isolated package cache to pass to Setup Miniconda
+runs:
+  using: node24
+  main: fixture.js
+  post: fixture.js
